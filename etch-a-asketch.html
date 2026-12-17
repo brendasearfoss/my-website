@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch a Sketch</title>
+<link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+
+<style>
+        #grid {
+    --size: 16;
+    display: grid;
+    grid-template-columns: repeat(var(--size), 1fr);
+    grid-template-rows: repeat(var(--size), 1fr);
+    width: 480px;
+    aspect-ratio: 1/1;
+    gap: 1px;
+    margin: 0 auto;
+}
+
+#grid > div {
+    background: white;
+    aspect-ratio: 1/1;
+}
+</style>
+</head>
+<body>
+<style>
+body {
+    background-color: rgb(16, 16, 17);
+    color: rgb(255, 255, 255);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+</style>
+
+<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+<a href="index.html">Home</a>
+<a href="Aboutme.html">About me</a>
+<a href="decals.html">Decals</a>
+<a href="loomknitting.html">Loom-Knitting</a>
+<a href="coding.html">Coding</a>
+<a href="forsale.html">For Sale</a>
+<a href="massage.html">Massage</a>
+<a href="reviews.html">Reviews</a>
+</nav>
+<style>
+.zoom-box {
+width: 200px;
+height: 200px;
+background-color: #f0f0f0;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 10px;
+}
+.zoom-box:hover {transform: scale(1.2);}
+</style>
+<div style="background-color: rgb(16, 16, 17); color: rgb(255, 255, 255); font-size: 18px; text-align: center;">
+<h1 style="color: rgb(240, 240, 243); text-align: center;">Etch a Sketch</h1>
+<div id="grid"></div>
+</div>
+<script>
+    const grid = document.getElementById("grid");
+    grid.style.setProperty('--size', 16);
+    const size = 16;
+
+    for (let i = 0; i < size * size; i++) {
+        const div = document.createElement("div");
+        div.addEventListener("mouseover", () => {
+            div.style.backgroundColor = "gold";
+        });
+        grid.appendChild(div);
+    }
+</script>
+<button onclick="location.reload()">Refresh</button>
+</body>
+</html>
