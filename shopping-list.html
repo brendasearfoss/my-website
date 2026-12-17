@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>test</title>
+ <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+</head>
+<body>
+<style>
+body {
+    background-color: rgb(16, 16, 17);
+    color: rgb(255, 255, 255);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+</style>
+
+<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+<a href="index.html">Home</a>
+<a href="Aboutme.html">About me</a>
+<a href="decals.html">Decals</a>
+<a href="loomknitting.html">Loom-Knitting</a>
+<a href="coding.html">Coding</a>
+<a href="forsale.html">For Sale</a>
+<a href="massage.html">Massage</a>
+<a href="reviews.html">Reviews</a>
+</nav>
+<style>
+.zoom-box {
+width: 200px;
+height: 200px;
+background-color: #f0f0f0;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 10px;
+}
+.zoom-box:hover {transform: scale(1.2);}
+</style>
+<div style="background-color: rgb(16, 16, 17); color: rgb(255, 255, 255); font-size: 18px; text-align: center;">
+<h1 style="color: rgb(234, 234, 240); text-align: center;">Shopping List</h1> 
+
+
+<style>
+li {
+  margin-bottom: 10px;
+}
+
+li button {
+  font-size: 12px;
+  margin-left: 20px;
+}
+</style>
+
+
+</head>
+<body>
+<h1>My shopping list</h1>
+
+<form>
+  <label for="item">Enter a new item:</label>
+  <input type="text" name="item" id="item" />
+  <button>Add item</button>
+</form>
+
+<ul></ul>
+
+<script>
+    const list = document.querySelector("ul");
+const input = document.querySelector("input");
+const button = document.querySelector("button");
+
+button.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  const myItem = input.value;
+  input.value = "";
+
+  const listItem = document.createElement("li");
+  const listText = document.createElement("span");
+  const listBtn = document.createElement("button");
+
+  listItem.appendChild(listText);
+  listText.textContent = myItem;
+  listItem.appendChild(listBtn);
+  listBtn.textContent = "Delete";
+  list.appendChild(listItem);
+
+  listBtn.addEventListener("click", () => {
+    list.removeChild(listItem);
+  });
+
+  input.focus();
+});
+</script>
+
+</body>
+</html>
