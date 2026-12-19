@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>test</title>
+ <link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+
+        //Anatomy of an SVG
+<style>
+.container {
+  max-width: 200px;
+  margin: auto;
+}
+
+.svg-circle:hover + .svg-text-group {
+  opacity: 0;
+}
+
+</style>
+<style>
+
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+  height: 100vh;
+  background: hsl(210deg 15% 6%);
+  color: white;
+}
+body::before {
+  content: 'Hover/tap/focus this element:';
+  display: block;
+  text-align: center;
+}
+button {
+  display: block;
+  background-color: white;
+  border: 1px solid hsl(210, 6%, 80%);
+}
+svg {
+  display: block;
+}
+
+</style>
+</head>
+<body>
+
+<p style="color: red;"> Hey I'm red!</p>
+<h3 style="color: blue;">I'm a blue h3!</h3>
+<div style="border: 1px solid black; background-color: pink;"> 
+    <h1>I'm in a div</h1>
+<p>ME TOO!</p>
+</div>
+<button style="color:rgb(36, 35, 35)" onclick="alert('Hello World')">Click Me</button>
+<!-- the HTML file -->
+<button style="color:rgb(14, 12, 12)" id="btn">Click Me Too</button>
+
+<script>
+// the JavaScript file
+const btn = document.querySelector("#btn");
+btn.addEventListener("click", () => {
+  alert("Hello World");
+});
+
+btn.addEventListener("click", function (e) {
+  e.target.style.background = "blue";
+});
+
+
+</script>
+
+<div  id="container">
+  <button id="one">Click Me</button>
+  <button id="two">Click Me</button>
+  <button id="three">Click Me</button>
+</div>
+<script>
+
+// buttons is a node list. It looks and acts much like an array.
+const buttons = document.querySelectorAll("button");
+
+// we use the .forEach method to iterate through each button
+buttons.forEach((button) => {
+  // and for each one we add a 'click' listener
+  button.addEventListener("click", () => {
+    alert(button.id);
+  });
+});
+//gobbledygook
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect x=0 y=0 width=100 height=50 />
+  <circle class="svg-circle" cx="50" cy="50" r="10"/>
+</svg>
+
+//Anatomy of an SVG
+<div class="container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect x=0 y=0 width=100 height=100 fill="burlywood"/>
+    <path d="M 10 10 H 90 V 90 L 10 60" fill="transparent" stroke="black" stroke-width="3"/>
+  <circle cx=50 cy=50 r=20 class="svg-circle"/>
+    <g class="svg-text-group">
+      <text x="20" y="25" rotate="10" id="hello-text">Hello!</text>
+      <use href="#hello-text" x="-10" y="65" fill="white"/>
+    </g>
+</svg>
+</div>
+
+
+//Hello SVG
+<style>
+  circle {
+    fill: hotpink;
+    transition: r 400ms, cy 600ms;
+  }
+  button:hover circle,
+  button:focus-visible circle {
+    r: 50px;
+    cy: 100px;
+  }
+</style>
+//table css
+<style>
+table {
+  border-collapse: collapse;
+}
+td,
+th {
+  border: 1px solid black;
+  padding: 10px 20px;
+}
+</style>
+//another table 
+<style>
+.column-background {
+  background-color: #97db9a;
+}
+
+.column-fixed-width {
+  width: 40px;
+}
+
+.column-background-border {
+  background-color: #dcc48e;
+  border: 4px solid #c1437a;
+}
+
+</style>
+
+<button>
+
+  <svg width="100"; height="100"; color:green;>
+    <circle
+      r="30"
+      cx="50"
+      cy="50"
+    />
+  </svg>
+</button>
+
+//lines
+<svg width="280" height="280"color:green;>
+  <line
+    x1="80"
+    y1="80"
+    x2="200"
+    y2="200"
+    stroke="oklch(0.9 0.3 164)"
+    stroke-width="5"
+  />
+</svg>
+
+// Rectangles
+<svg width="300" height="300">
+  <rect
+    x="60"
+    y="100"
+    width="180"
+    height="100"
+    fill="none"
+    stroke="oklch(0.9 0.3 164)"
+    stroke-width="5"
+  />
+</svg>
+
+<svg width="300" height="300">
+  <rect
+    x="80"
+    y="100"
+    width="140"
+    height="100"
+    stroke-width="5"
+    stroke="green"
+    fill="none"
+  />
+</svg>
+
+//tables
+<table>
+  <tr>
+    <td>&nbsp;</td>
+    <td>Knocky</td>
+    <td>Flor</td>
+    <td>Ella</td>
+    <td>Juan</td>
+  </tr>
+  <tr>
+    <td>Breed</td>
+    <td>Jack Russell</td>
+    <td>Poodle</td>
+    <td>Streetdog</td>
+    <td>Cocker Spaniel</td>
+  </tr>
+  <tr>
+    <td>Age</td>
+    <td>16</td>
+    <td>9</td>
+    <td>10</td>
+    <td>5</td>
+  </tr>
+  <tr>
+    <td>Owner</td>
+    <td>Mother-in-law</td>
+    <td>Me</td>
+    <td>Me</td>
+    <td>Sister-in-law</td>
+  </tr>
+  <tr>
+    <td>Eating Habits</td>
+    <td>Eats everyone's leftovers</td>
+    <td>Nibbles at food</td>
+    <td>Hearty eater</td>
+    <td>Will eat till he explodes</td>
+  </tr>
+</table>
+//another table 
+  <colgroup>
+  <col span="2" />
+  <col class="column-background" />
+  <col class="column-fixed-width" />
+  <col class="column-background" />
+  <col class="column-background-border" />
+  <col span="2" class="column-fixed-width" />
+</colgroup>
+
+
+
+
+</body>
+</html>
