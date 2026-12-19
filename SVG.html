@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG</title>
+<link rel="stylesheet" href="style.css">
+        <script src="script.js"></script>
+
+<style>
+.container {
+max-width: 200px;
+margin: auto;
+}
+
+.svg-circle:hover + .svg-text-group {
+opacity: 0;
+}
+</style>
+<style>
+    body {
+margin: 0;
+padding: 0;
+background: hsl(210, 20%, 94%);
+color: rgb(12, 11, 11);
+}
+.wrapper {
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 16px;
+height: 100vh;
+}
+svg {
+display: block;
+outline: 1px solid hsl(0, 0%, 3%);
+}
+</style>
+
+<style>
+    body {
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 16px;
+align-items: center;
+height: 100vh;
+background: hsl(0, 0%, 6%);
+color: rgb(8, 8, 8);
+}
+body::before {
+content: 'Hover/tap/focus this element:';
+display: block;
+text-align: center;
+}
+button {
+display: block;
+background: none;
+border: 1px solid hsl(0, 0%, 6%);
+}
+svg {
+display: block;
+}
+</style>
+
+</head>
+<body>
+<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+<a href="index.html">Home</a>
+<a href="Aboutme.html">About me</a>
+<a href="decals.html">Decals</a>
+<a href="loomknitting.html">Loom-Knitting</a>
+<a href="coding.html">Coding</a>
+<a href="forsale.html">For Sale</a>
+<a href="massage.html">Massage</a>
+<a href="reviews.html">Reviews</a>
+</nav>
+<style>
+.zoom-box {
+width: 200px;
+height: 200px;
+background-color: #f0f0f0;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 10px;
+}
+.zoom-box:hover {transform: scale(1.2);}
+</style>
+<div style="background-color: rgb(247, 247, 250); color: rgb(14, 13, 13); font-size: 18px; text-align: center;">
+<h1 style="color: rgb(8, 8, 8); text-align: center;">SVG</h1> 
+
+1)
+<div class="container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect x=0 y=0 width=100 height=100 fill="burlywood"/>
+    <path d="M 10 10 H 90 V 90 L 10 60" fill="transparent" stroke="black" stroke-width="3"/>
+<circle cx=50 cy=50 r=20 class="svg-circle"/>
+    <g class="svg-text-group">
+    <text x="20" y="25" rotate="10" id="hello-text">Hello!</text>
+    <use href="#hello-text" x="-10" y="65" fill="white"/>
+    </g>
+</svg>
+</div>
+
+2)
+<div class="wrapper">
+<p>
+    Check out this SVG:
+</p>
+
+<svg width="100" height="100">
+    <circle
+    fill="hotpink"
+    r="30"
+    cx="50"
+    cy="50"
+    />
+</svg>
+</div>
+
+3)
+<style>
+circle {
+    fill: hotpink;
+    transition: r 400ms, cy 600ms;
+}
+button:hover circle,
+button:focus-visible circle {
+    r: 50px;
+    cy: 100px;
+}
+</style>
+
+<button>
+<svg width="100" height="100">
+    <circle
+    r="30"
+    cx="50"
+    cy="50"
+    />
+</svg>
+</button>
+
+4) Lines
+<svg width="280" height="280">
+<line
+    x1="80"
+    y1="80"
+    x2="200"
+    y2="200"
+    stroke="oklch(0.9 0.3 164)"
+    stroke-width="5"
+/>
+</svg>
+
+5) Rectangles
+
+<svg width="300" height="300">
+<rect
+    x="60"
+    y="100"
+    width="180"
+    height="100"
+    fill="none"
+    stroke="oklch(0.9 0.3 164)"
+    stroke-width="5"
+/>
+</svg>
+
+6)
+<svg width="300" height="300">
+<rect
+    x="80"
+    y="100"
+    width="140"
+    height="100"
+    stroke-width="5"
+    stroke="green"
+    fill="none"
+/>
+</svg>
+
+7) border-radius
+<svg width="340" height="340">
+<rect
+    x="80"
+    y="100"
+    width="500"
+    height="500"
+    rx="100"
+    ry="50"
+    stroke="green"
+    stroke-width="5"
+    fill="none"
+/>
+</svg>
+8) Circles
+<svg width="280" height="280">
+<circle
+    cx="140"
+    cy="140"
+    r="70"
+    fill="none"
+    stroke="oklch(0.9 0.3 164)"
+    stroke-width="5"
+/>
+</svg>
+
+9) Ellipses
+<svg width="300" height="300">
+<ellipse
+    cx="150"
+    cy="150"
+    rx="75"
+    ry="50"
+    fill="none"
+    stroke="oklch(0.9 0.3 164)"
+    stroke-width="5"
+/>
+</svg>
+
+10) Polygons
+<svg width="300" height="300">
+<polygon
+    points="
+    60,100
+    100,180
+    140,140
+    180,180
+    220,100
+    "
+/>
+</svg>
+
+11)
+<svg class="parent-svg" width="280" height="280">
+<polygon
+    class="mister-polygon"
+    stroke="goldenrod"
+    stroke-width="5"
+    fill="none"
+/>
+</svg>
+<style>
+    html {
+display: grid;
+place-content: center;
+height: 100vh;
+background: hsl(210deg 15% 6%);
+}
+svg {
+outline: 1px solid hsl(210deg 15% 30%);
+}
+</style>
+<script>
+    import { range } from 'lodash';
+import './reset.css';
+import './styles.css';
+
+const svg = document.querySelector('.parent-svg');
+const polygon = document.querySelector('.mister-polygon');
+
+// CHANGE THESE NUMBERS:
+const numOfSides = 8;
+const radius = 80;
+
+function drawPolygon() {
+const svgWidth = Number(svg.getAttribute('width'));
+const svgHeight = Number(svg.getAttribute('height'));
+const cx = svgWidth / 2;
+const cy = svgHeight / 2;
+
+const points = range(numOfSides).map((index) => {
+    // rotationOffset is used to ensure that even-sided
+    // polygons like hexagons/octagons are flat-side-up,
+    // rather than pointy-side-up.
+    // Set this value to '0' if you don’t want this.
+    const rotationOffset = numOfSides % 2 === 0
+    ? Math.PI / numOfSides
+    : 0;
+    
+    const angle =
+      (index * 2 * Math.PI) / numOfSides -
+    Math.PI / 2 +
+    rotationOffset;
+    
+    const x = cx + radius * Math.cos(angle);
+    const y = cy + radius * Math.sin(angle);
+    return `${x},${y}`;
+});
+
+polygon.setAttribute(
+    'points',
+    points.join(' ')
+);
+}
+
+drawPolygon();
+</script>
+
+12) Scalable SVGs
+<svg width="300" height="220">
+<circle
+    cx="150"
+    cy="110"
+    r="60"
+    stroke="var(--gold)"
+    stroke-width="10"
+/>
+</svg>
+
+<svg width="300" height="220">
+<circle
+    cx="150"
+    cy="110"
+    r="60"
+    stroke="var(--gold)"
+    stroke-width="10"
+/>
+</svg>
+
+<svg
+width="300"
+viewBox="0 0 300 220"
+>
+<circle
+    cx="150"
+    cy="110"
+    r="60"
+    stroke="var(--gold)"
+    stroke-width="10"
+/>
+</svg>
+<svg
+width="300"
+height="300"
+viewBox="0 0 300 300"
+>
+<rect
+    x="0"
+    y="0"
+    width="200"
+    height="200"
+/>
+</svg>
+<svg
+width="300"
+height="300"
+viewBox="-40 -40 300 300"
+>
+<rect
+    x="0"
+    y="0"
+    width="200"
+    height="200"
+/>
+</svg>
+
+13) Link to this heading
+Presentational Attributes
+<style>
+circle {
+    stroke: hsl(45deg 100% 50%);
+    stroke-width: 6px;
+    stroke-dasharray: 20, 14;
+    stroke-linecap: butt;
+}
+</style>
+
+
+
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="50" />
+</svg>
+
+<style>
+circle {
+    stroke: oklch(0.7 0.2 348);
+    stroke-width: 16px;
+    stroke-dasharray: 0, 15;
+    stroke-linecap: round;
+}
+</style>
+
+
+
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="50" />
+</svg>
+
+<style>
+circle {
+    stroke: oklch(0.9 0.2 179);
+    stroke-width: 4px;
+    stroke-dasharray: 0, 10, 25, 10;
+    stroke-linecap: square;
+}
+</style>
+
+
+
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="50" />
+</svg>
+<style>
+circle {
+    stroke: white;
+    stroke-width: 10px;
+    stroke-dasharray: 0, 20, 26, 60;
+    stroke-linecap: round;
+}
+</style>
+
+
+
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="50" />
+</svg>
+
+<style>
+circle {
+    stroke: hsl(10deg 100% 80%);
+    stroke-width: 12px;
+    stroke-dasharray: 3, 12;
+    stroke-linecap: butt;
+}
+</style>
+
+
+<svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="50" />
+</svg>
+
+<style>
+  rect {
+    stroke: oklch(0.9 0.25 164);
+    stroke-width: 5;
+    stroke-dasharray: 10, 10;
+    stroke-dashoffset: 0;
+  }
+</style>
+</body>
+</html>
