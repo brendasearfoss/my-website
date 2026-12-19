@@ -10,28 +10,48 @@
 <body>
 <style>
 body {
-    background-color: rgb(16, 16, 17);
+    background-color: rgb(12, 12, 14);
     color: rgb(255, 255, 255);
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    text-align: center;
 }
 </style>
+
+<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+<a href="index.html">Home</a>
+<a href="Aboutme.html">About me</a>
+<a href="decals.html">Decals</a>
+<a href="loomknitting.html">Loom-Knitting</a>
+<a href="coding.html">Coding</a>
+<a href="forsale.html">For Sale</a>
+<a href="massage.html">Massage</a>
+<a href="reviews.html">Reviews</a>
+</nav>
+<img style="height: 250px; text-align: center;" src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="Work with Love and Happiness" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
 <form action="mailto:brenda.smale@gmail.com" method="post" enctype="text/plain">
     <label for="name">Your name</label>
-    <textarea id="name" name="Name" required></textarea>
+    <textarea id="name" name="Name" required></textarea><br>
 
     <label for="address">Your address</label>
-    <textarea id="address" name="Address" required></textarea>
+    <textarea id="address" name="Address" required></textarea><br>
 
     <label for="email">Your email</label>
-    <textarea id="email" name="email" required></textarea>
+    <textarea id="email" name="email" required></textarea><br>
 
     <label for="order">What is your order</label>
-    <textarea id="order" name="Order" required></textarea>
+    <textarea id="order" name="Order" required></textarea><br>
+
+    <label for="payment">What is your payment</label>
+    <input type="radio" id="payment" name="Payment" value="Venmo" required>
+    <label for="payment">Venmo</label>
+    <input type="radio" id="payment" name="Payment" value="Cash App" required>
+    <label for="payment">Cash App</label><br>
 
     <button type="submit" style="color: rgb(49, 39, 44);">Ready to send</button>
-</form>
+</form><br>
+
 If you didn’t hear from me in a day or so, please reach out to me at brenda.smale@gmail.com.
 Thank You for your order. 
 </body>
