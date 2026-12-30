@@ -1,35 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Work with Love and Happiness</title>
+    <title>index</title>
  <link rel="stylesheet" href="style.css">
         <script src="script.js"></script>
+         <link rel="preconnect" href="https://fonts.com">
 
-</head>
-<body>
-<style>
-body {
-    background-color: rgb(16, 16, 17);
-    color: rgb(255, 255, 255);
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-}
-</style>
-
-<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-<a href="index.html">Home</a>
-<a href="Aboutme.html">About me</a>
-<a href="decals.html">Decals</a>
-<a href="loomknitting.html">Loom-Knitting</a>
-<a href="coding.html">Coding</a>
-<a href="forsale.html">For Sale</a>
-<a href="massage.html">Massage</a>
-<a href="reviews.html">Reviews</a>
-</nav>
 <style>
 .zoom-box {
 width: 200px;
@@ -41,21 +19,154 @@ align-items: center;
 border-radius: 10px;
 }
 .zoom-box:hover {transform: scale(1.2);}
+
+.link-button {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #444;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+*,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+  font-family: Montserrat, Arial, sans-serif;
+  background-color: black;
+  color: white;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+}
+
+:root {
+  --clr-blue: #109ec9;
+  --clr-white: white;
+  --clr-black: black;
+  --clr-red: red;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+  gap: 20px; /* Space between columns */
+}
+
+.column2 {
+  background-color: #0a0a0a;
+  padding: 20px;
+  border: 1px solid #c70dbe;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  align-items: center;
+}
+
+/* Stack into 1 column on mobile screens */
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+.picture {
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+.image {
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.column {
+  background-color: #0a0a0a;
+  padding: 20px;
+  border: 1px solid #c70dbe;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  width: 100%;
+}
+
 </style>
-<div style="background-color: rgb(16, 16, 17); color: rgb(255, 255, 255); font-size: 18px; text-align: center;">
-<h1 style="color: rgb(240, 240, 243); text-align: center;">My Work with Love and Happiness</h1>
-<p style="color: rgb(237, 237, 241); text-align: center;">This is my hobby and I do love doing these.</p>
+<body>
+<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+<h1>My Work with Love and Happiness <br/>
+This is my HOBBY when I not doing massages</h1>
+  
+</nav>
+<div class="container" id="column-container">
+  <div class="column">
+    <img style="height: 450px;" src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="Work with Love and Happiness" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    </a>
+    <img style="height: 500px;" src="https://github.com/brendasearfoss/me-pics/blob/main/6.jpg?raw=true" alt="Work with Love and Happiness" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+    </a>
+  </div>
 
-<img style="height: 450px;" src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="Work with Love and Happiness" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+  <div class="column2">
+    <h2> Click on the buttons below to go on that page.</h2>
+    <a href="Aboutme.html" class="link-button" style="border: 2px solid pink; width: 100%; align-items: center; ">
+    <img src="https://github.com/brendasearfoss/me-pics/blob/main/6.jpg?raw=true" alt="Work with Love and Happiness" style="vertical-align: middle; height: 100px; margin-right: 8px; ">
+    About Me
+</a>
 
-<p> Check the other pages on this website for more information. ( To connect to the links of our other pages is the words ontop of the picture.)</p>
+<a href="decals.html" class="link-button"style="border: 2px solid pink; width: 100%; align-items: center; ">
+    <img src="https://github.com/brendasearfoss/decals-pic/blob/main/70.jpg?raw=true" alt="Work with Love and Happiness" style="vertical-align: middle; height: 100px; margin-right: 8px;">
+    Decals
+</a>
+
+<a href="loomknitting.html" class="link-button" style="border: 2px solid pink; width: 100%; align-items: center;">
+    <img src="https://github.com/brendasearfoss/loomknitting-pic/blob/main/11.jpg?raw=true" alt="Work with Love and Happiness" style="vertical-align: middle; height: 100px; margin-right: 8px;">
+    Loom-Knitting
+</a>
+
+<a href="coding.html" class="link-button" style="border: 2px solid pink; width: 100%; align-items: center; ">
+    <img src="https://raw.githubusercontent.com/brendasearfoss/coding-pic.-/565c1298875e98737d31ec1f3b1674745f636553/2.jpg" alt="Work with Love and Happiness" style="vertical-align: middle; height: 100px; margin-right: 8px;">
+    Coding
+</a>
+
+<a href="forsale.html" class="link-button" style="border: 2px solid pink; width: 100%; align-items: center;">
+    <img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/4a.jpg?raw=true" alt="4a" style="vertical-align: middle; height: 100px; margin-right: 8px;">
+    For Sale
+</a>
+
+<a href="massage.html" class="link-button" style="border: 2px solid pink; width: 100%; align-items: center; ">
+    <img src="https://github.com/brendasearfoss/me-pics/blob/main/1.jpg?raw=true" alt="Work with Love and Happiness" style="vertical-align: middle; height: 100px; margin-right: 8px;">
+    Massage
+</a>
+
+<a href="reviews.htm" class="link-button" style="border: 2px solid pink; width: 100%; align-items: center;">
+    <img src="https://github.com/brendasearfoss/reviews/blob/main/504270308_9953082211446046_6975681775859308189_n.jpg?raw=true" alt="Work with Love and Happiness" alt="Work with Love and Happiness" style="vertical-align: middle; height: 100px; margin-right: 8px;">
+    Reviews
+</a>
+
+</div>
+</div>
+
 <footer style="background-color: rgb(16, 16, 17); color: rgb(255, 255, 255); font-size: 18px; text-align: center;">
-<p> contact me by email at <a href="mailto:brenda.samle@gmail.com">brenda.samle@gmail.com</a> <br/>
+<p> contact me by email at <a href="mailto:brenda.smale@gmail.com">brenda.smale@gmail.com</a> <br/>
 facebook <a href="https://www.facebook.com/profile.php?id=61597321469761">https://www.facebook.com/profile.php?id=61597321469761</a> <br/>
 and <a href="https://www.facebook.com/brenda.smale">https://www.facebook.com/brenda.smale</a>
 <br/>
 copyright © 2026 Brenda Searfoss. All rights reserved.</p>
 </footer>
-
 </body>
 </html>
