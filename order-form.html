@@ -1,27 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Form</title>
-<link rel="stylesheet" href="style.css">
-        <script src="script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+*,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+  font-family: Montserrat, Arial, sans-serif;
+  background-color: black;
+  color: white;
+   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+}
+
+:root {
+  --clr-blue: #109ec9;
+  --clr-white: white;
+  --clr-black: black;
+  --clr-red: red;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+  gap: 20px; /* Space between columns */
+}
+
+.column2 {
+  background-color: #0a0a0a;
+  padding: 20px;
+  border: 1px solid #c70dbe;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Stack into 1 column on mobile screens */
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image {
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #00000074;
+  padding: 10px;
+  gap: 2px;
+  position: absolute;
+  top: 20%;
+  width: 100%;
+}
+.column {
+  background-color: #0a0a0a;
+  padding: 20px;
+  border: 1px solid #c70dbe;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* list */
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+
+
+.email-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #444;
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+</style>
+<style>
+.order-box{display:grid;gap:10px;max-width:420px}input,select,button{padding:8px}
+</style>
+<script>
+const item = document.getElementById('item'), qty = document.getElementById('qty'), total = document.getElementById('total');
+const calc = () => total.textContent = Number(item.value) * Math.max(1, Number(qty.value || 1));
+item.addEventListener('change', calc); qty.addEventListener('input', calc);
+</script>
+
+<script> 
+element.addEventListener("touchstart", handleStart);
+element.addEventListener("touchcancel", handleCancel);
+element.addEventListener("touchend", handleEnd);
+element.addEventListener("touchmove", handleMove);
+</script>
 </head>
 <body>
-<style>
-body {
-    background-color: rgb(12, 12, 14);
-    color: rgb(255, 255, 255);
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-}
-</style>
-
-<nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+  <nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
 <a href="index.html">Home</a>
-<a href="Aboutme.html">About me</a>
 <a href="decals.html">Decals</a>
 <a href="loomknitting.html">Loom-Knitting</a>
 <a href="coding.html">Coding</a>
@@ -29,30 +135,209 @@ body {
 <a href="massage.html">Massage</a>
 <a href="reviews.html">Reviews</a>
 </nav>
-<img style="height: 250px; text-align: center;" src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="Work with Love and Happiness" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
-<form action="mailto:brenda.smale@gmail.com" method="post" enctype="text/plain">
-    <label for="name">Your name</label>
-    <textarea id="name" name="Name" required></textarea><br>
+<div class="container" id="column-container">
+  <div class="column">
+  <div class="image"> 
+<img src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="A cheerful collage of handmade crafts, including purple crystal pieces, glass bottles, painted signs, jewelry, a red truck, holiday decorations, and a green cartoon figure. The wider setting includes shelves and a counter filled with colorful creative projects. Large text reads My Work, followed by with Love and Happiness. The tone is warm, welcoming, and playful."
+class="picture" />
+<img src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="A cheerful collage of handmade crafts, including purple crystal pieces, glass bottles, painted signs, jewelry, a red truck, holiday decorations, and a green cartoon figure. The wider setting includes shelves and a counter filled with colorful creative projects. Large text reads My Work, followed by with Love and Happiness. The tone is warm, welcoming, and playful."
+class="picture" />
+<h1 class="logo">My Work with Love and Happiness</h1>
+</div>
+</div>
 
-    <label for="address">Your address</label>
-    <textarea id="address" name="Address" required></textarea><br>
+  <div class="column2">
+ <div class="form">
+        <form action="/submit-order" method="post" class="order-box">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required />
 
-    <label for="email">Your email</label>
-    <textarea id="email" name="email" required></textarea><br>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required />
 
-    <label for="order">What is your order</label>
-    <textarea id="order" name="Order" required></textarea><br>
+ <label for="address">Shipping Address</label>
+  <input id="address" name="address" type="text" required>
+  <p><label for="made to order">Select made to order picture/pictures you want made. listbox:</label><br />
+  <select id="made to order" style=" width:50%;" multiple required>
+    <option value="None">None</option>
+    <h1>1a</h1> $6.00 <br/></option>
+    <option value="1a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/1a.jpg?raw=true" alt="1a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>1a</h1> $6.00 <br/></option>
+    <option value="2a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/2a.jpg?raw=true" alt="2a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>2a</h1>$6.00 <br/></option>
+    <option value="3a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/3a.jpg?raw=true" alt="3a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>3a</h1> $6.00</option>
+    <option value="4a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/4a.jpg?raw=true" alt="4a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>4a</h1> $6.00 </option>
+    <option value="5a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/5a.jpg?raw=true" alt="5a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>5a</h1>$6.00</option>
+    <option value="6a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/6a.jpg?raw=true" alt="6a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>6a</h1>$6.00</option>
+    <option value="7a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/7a.jpg?raw=true" alt="7a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>7a</h1>$6.00</option>
+    <option value="8a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/8a.jpg?raw=true" alt="8a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>8a</h1>$6.00</option>
+    <option value="9a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/9a.jpg?raw=true" alt="9a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>9a</h1>$6.00</option>
+    <option value="10a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/10a.jpg?raw=true" alt="10a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>10a</h1>$6.00</option>
+    <option value="11a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/11a.jpg?raw=true" alt="11a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>11a</h1>$6.00</option>
+    <option value="12a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/12a.jpg?raw=true" alt="12a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>12a</h1>$6.00</option>
+    <option value="13a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/13a.jpg?raw=true" alt="13a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>13a</h1>$6.00</option>
+    <option value="14a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/14a.jpg?raw=true" alt="14a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>14a</h1>$6.00</option>
+    <option value="15a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/15a.jpg?raw=true" alt="15a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>15a</h1>$6.00</option>
+    <option value="16a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/16a.jpg?raw=true" alt="16a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>16a</h1>$6.00 </option>
+    <option value="17a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/17a.jpg?raw=true" alt="17a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>17a</h1>$6.00 </option>
+    <option value="18a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/18a.jpg?raw=true" alt="18a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>18a</h1>$6.00 </option>
+    <option value="19a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/19a.jpg?raw=true" alt="19a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>19a</h1>$6.00</option>
+    <option value="20a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/20a.jpg?raw=true" alt="20a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>20a</h1>$6.00</option>
+    <option value="21a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/21a.jpg?raw=true" alt="21a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>21a</h1>$6.00</option>
+    <option value="22a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/22a.jpg?raw=true" alt="22a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>22a</h1>$6.00</option>
+    <option value="23a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/23a.jpg?raw=true" alt="23a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>23a</h1>$6.00 </option>
+    <option value="24a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/24a.jpg?raw=true" alt="24a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>24a</h1>$6.00</option>
+    <option value="25a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/25a.jpg?raw=true" alt="25a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>25a</h1>$6.00</option>
+    <option value="26a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/26a.jpg?raw=true" alt="26a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>26a</h1>$6.00</option>
+    <option value="27a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/27a.jpg?raw=true" alt="27a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>27a</h1>$6.00</option>
+    <option value="28a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/28a.jpg?raw=true" alt="28a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>28a</h1>$6.00</option>
+    <option value="29a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/29a.jpg?raw=true" alt="29a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>29a</h1>$6.00</option>
+    <option value="30a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/30a.jpg?raw=true" alt="30a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>30a</h1>$6.00</option>
+    <option value="31a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/31a.jpg?raw=true" alt="31a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>31a</h1>$6.00</option>
+    <option value="32a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/32a.jpg?raw=true" alt="32a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>32a</h1>$6.00</option>
+    <option value="33a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/33a.jpg?raw=true" alt="33a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>33a</h1>$6.00</option>
+    <option value="34a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/34a.jpg?raw=true" alt="34a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>34a</h1>$6.00</option>
+    <option value="35a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/35a.jpg?raw=true" alt="35a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>35a</h1>$6.00</option>
+    <option value="36a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/36a.jpg?raw=true" alt="36a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>36a</h1>$6.00</option>
+    <option value="37a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/37a.jpg?raw=true" alt="37a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>37a</h1>$6.00</option>
+    <option value="38a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/38a.jpg?raw=true" alt="38a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>38a</h1>$6.00</option>
+    <option value="39a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/39a.jpg?raw=true" alt="39a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>39a</h1>$6.00</option>
+    <option value="40a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/40a.jpg?raw=true" alt="40a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>40a</h1>$6.00</option>
+    <option value="41a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/41a.jpg?raw=true" alt="41a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>41a</h1>$6.00 </option>
+    <option value="42a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/42a.jpg?raw=true" alt="42a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>42a</h1>$6.00</option>
+    <option value="43a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/43a.jpg?raw=true" alt="43a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>43a</h1>$6.00</option>
+    <option value="44a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/44a.jpg?raw=true" alt="44a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>44a</h1>$6.00</option>
+    <option value="45a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/45a.jpg?raw=true" alt="45a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>45a</h1>$6.00</option>
+    <option value="46a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/46a.jpg?raw=true" alt="46a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>46a</h1>$6.00</option>
+    <option value="47a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/47a.jpg?raw=true" alt="47a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>47a</h1>$6.00</option>
+    <option value="48a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/48a.jpg?raw=true" alt="48a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>48a</h1>$6.00</option>
+    <option value="49a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/49a.jpg?raw=true" alt="49a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>49a</h1>$6.00</option>
+    <option value="50a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/50a.jpg?raw=true" alt="50a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>50a</h1>$6.00</option>
+    <option value="51a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/51a.jpg?raw=true" alt="51a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>51a</h1>$6.00</option>
+    <option value="52a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/52a.jpg?raw=true" alt="52a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>52a</h1>$6.00</option>
+    <option value="53a"><img src="https://github.com/brendasearfoss/for-sale-pics-that-needs-to-be-make/blob/main/53a.jpg?raw=true" alt="53a" style="display: block; margin: 0 auto; max-width: 100%; height: 100px;">
+    <h1>53a</h1>$6.00</option>
 
-    <label for="payment">What is your payment</label>
-    <input type="radio" id="payment" name="Payment" value="Venmo" required>
-    <label for="payment">Venmo</label>
-    <input type="radio" id="payment" name="Payment" value="Cash App" required>
-    <label for="payment">Cash App</label><br>
 
-    <button type="submit" style="color: rgb(49, 39, 44);">Ready to send</button>
+
+
+
+
+  </select>
+</p>
+<p><label for="colors">Select color/colors for your made to order. listbox:</label><br />
+  <select id="colors" multiple required>
+    <option value="None">None</option>
+    <option value="white"> White</option>
+    <option value="black"> Black</option>
+    <option value="green">Green</option>
+    <option value="gold">Gold</option>
+    <option value="silver">Silver</option>
+    <option value="pink">Pink</option>
+    <option value="red">Red</option>
+    <option value="blue">Blue</option>
+    <option value="light blue">Light Blue</option>
+    <option value="orange">Orange</option>
+    <option value="brown">Brown</option>
+    <option value="maroon">Maroon</option>
+    <option value="yellow">Yellow</option>
+    <option value="purple">Purple</option>
+  </select>
+</p>
+<p><label for="how many">Select how many made to order of each do you want made?listbox:</label><br />
+  <input id="qty" type="number" name="qty" min="1" value="1">
+
+    
+</p>
+<label for="order">Explain how do you want with your made to order order. If you didn't pick any 
+  of made to order put NA. If you want your order more personal please explain your personal order.
+  If you want your made to order picture or personal decal on an item please explain in more detail,
+  like what item ( mirror, cup, wood, Lic. Plate, etc. ), and how your picture your order in your
+  so I can try my best to bring it to life. 
+</label>
+            <textarea id="order" name="Order" rows="5" cols="50" required></textarea><br>
+
+<p><label for="ready made">Select Ready made once it sold its gone. listbox:</label><br />
+  <select id="ready made" style=" width:50%;" multiple required>
+    <option value="na">na</option>
+    
+  </select>
+</p>
+
+            <label>How would you like to pay and I will email you my information and how much you own. </label><br>
+            <input type="radio" id="venmo" name="Payment" value="Venmo" required>
+            <label for="venmo">Venmo</label>
+            <input type="radio" id="cashapp" name="Payment" value="Cash App" required>
+            <label for="cashapp">Cash App</label><br>
+
+          <button type="submit" style="display: inline-block; padding: 8px 16px; background-color: #444; color: #fff; border-radius: 4px; text-decoration: none; font-weight: bold;">submit</button>
 </form><br>
+        
+          
+          
+<div>
+    <p>If you didn’t hear from me in a day or you don't want to answer these questions on here but would like to email me your answers, please reach out to me at <a href="mailto:brenda.smale@gmail.com">brenda.smale@gmail.com</a> or
+      you can message me at  <a href="https://www.facebook.com/brenda.smale">https://www.facebook.com/brenda.smale</a>.</p>
+    
+    <p>Thank you for your order.</p>
+</div>
+        </form><br>
+        
+    </div>
+  </div>
 
-If you didn’t hear from me in a day or so, please reach out to me at brenda.smale@gmail.com.
-Thank You for your order. 
+
+
+  <script src="script.js"></script>
 </body>
 </html>

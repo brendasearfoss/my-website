@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+*,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+  font-family: Montserrat, Arial, sans-serif;
+  background-color: black;
+  color: white;
+   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+}
+
+:root {
+  --clr-blue: #109ec9;
+  --clr-white: white;
+  --clr-black: black;
+  --clr-red: red;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+  gap: 20px; /* Space between columns */
+}
+
+.column2 {
+  background-color: #0a0a0a;
+  padding: 20px;
+  border: 1px solid #c70dbe;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Stack into 1 column on mobile screens */
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+.picture {
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.image {
+  position: relative;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #00000074;
+  padding: 10px;
+  gap: 2px;
+  position: absolute;
+  top: 20%;
+  width: 100%;
+}
+.column {
+  background-color: #0a0a0a;
+  padding: 20px;
+  border: 1px solid #c70dbe;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* list */
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+
+
+.email-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #444;
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+</style>
+<style>
+.email-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #111827;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.email-btn:hover {
+  background-color: #374151;
+}
+
+  .review-form {
+    max-width: 480px;
+    display: grid;
+    gap: 12px;
+    font-family: system-ui, sans-serif;
+  }
+  .review-form label {
+    font-weight: 600;
+  }
+  .review-form input[type="text"],
+  .review-form input[type="email"],
+  .review-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+  .review-form fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .review-form button {
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #111827;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
+
+
+
+<script> 
+element.addEventListener("touchstart", handleStart);
+element.addEventListener("touchcancel", handleCancel);
+element.addEventListener("touchend", handleEnd);
+element.addEventListener("touchmove", handleMove);
+</script>
+</head>
+<body>
+  <nav style="font-size: 24px; text-align: center; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+<a href="index.html">Home</a>
+<a href="decals.html">Decals</a>
+<a href="loomknitting.html">Loom-Knitting</a>
+<a href="coding.html">Coding</a>
+<a href="forsale.html">For Sale</a>
+<a href="massage.html">Massage</a>
+<a href="reviews.html">Reviews</a>
+</nav>
+<div class="container" id="column-container">
+  <div class="column">
+  <div class="image"> 
+<img src="https://raw.githubusercontent.com/brendasearfoss/picis/0c955520ba0238a95a89ef810c46b5ed16372fc1/4.jpg" alt="A cheerful collage of handmade crafts, including purple crystal pieces, glass bottles, painted signs, jewelry, a red truck, holiday decorations, and a green cartoon figure. The wider setting includes shelves and a counter filled with colorful creative projects. Large text reads My Work, followed by with Love and Happiness. The tone is warm, welcoming, and playful."
+class="picture" />
+<h1 class="logo">My Work with Love and Happiness</h1>
+</div>
+</div>
+ <div class="column2">
+
+<form class="review-form" action="/submit-review" method="post">
+  <h2>Leave a Review</h2>
+
+  <label for="reviewer-name">Name</label>
+  <input id="reviewer-name" name="name" type="text" required />
+
+  <label for="reviewer-email">Email</label>
+  <input id="reviewer-email" name="email" type="email" required />
+
+  <fieldset class="rating">
+    <legend>Rating</legend>
+    <label><input type="radio" name="rating" value="5" required /> 5 stars</label>
+    <label><input type="radio" name="rating" value="4" /> 4 stars</label>
+    <label><input type="radio" name="rating" value="3" /> 3 stars</label>
+    <label><input type="radio" name="rating" value="2" /> 2 stars</label>
+    <label><input type="radio" name="rating" value="1" /> 1 star</label>
+  </fieldset>
+
+  <label for="review-text">Your Review</label>
+  <textarea id="review-text" name="review" rows="5" required></textarea>
+
+ 
+
+<button type="submit" style="display: inline-block; padding: 8px 16px; background-color: #444; color: #fff; border-radius: 4px; text-decoration: none; font-weight: bold;">Submit Review</button>
+</form><br>
+
+
+<div>
+    <p>If you didn’t hear from me in a day or so, please reach out to me at <a href="mailto:brenda.smale@gmail.com">brenda.smale@gmail.com</a> or
+      you can message me at  <a href="https://www.facebook.com/brenda.smale">https://www.facebook.com/brenda.smale</a>.</p>
+    
+    <p>Thank You for your review.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
